@@ -7,29 +7,29 @@
 
 ### 3.4.x
 
-* `3.4.3`, `latest`
+* `3.4.4`, `latest`
+* `3.4.4_run`
+* `3.4.4_manager`
+* `3.4.4_batch`
+* [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.4.4/govway/tomcat10/Dockerfile.govway)
+* `3.4.3`
 * `3.4.3_run`
 * `3.4.3_manager`
 * `3.4.3_batch`
 * [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.4.3/govway/tomcat10/Dockerfile.govway)
-* `3.4.2.p1`
-* `3.4.2.p1_run`
-* `3.4.2.p1_manager`
-* `3.4.2.p1_batch`
-* [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.4.2.p1/govway/tomcat10/Dockerfile.govway)
 
 ### 3.3.x
 
+* `3.3.21`
+* `3.3.21_run`
+* `3.3.21_manager`
+* `3.3.21_batch`
+* [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.3.21/govway/tomcat9/Dockerfile.govway)
 * `3.3.20`
 * `3.3.20_run`
 * `3.3.20_manager`
 * `3.3.20_batch`
 * [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.3.20/govway/tomcat9/Dockerfile.govway)
-* `3.3.19.p1`
-* `3.3.19.p1_run`
-* `3.3.19.p1_manager`
-* `3.3.19.p1_batch`
-* [`Dockerfile`](https://github.com/link-it/govway-docker/blob/gw_3.3.19.p1/govway/tomcat9/Dockerfile.govway)
 
 ## Riferimenti al progetto
 * [Informazioni sul progetto GovWay](https://govway.org/)
@@ -198,7 +198,7 @@ version: '2'
 services:
   govway:
     container_name: govway
-    image: linkitaly/govway:3.4.3
+    image: linkitaly/govway:3.4.4
     ports:
         - 8080:8080
         - 8081:8081
@@ -375,7 +375,7 @@ services:
 
   batch_stat_orarie:
     container_name: govway_batch_statistiche_orarie
-    image: linkitaly/govway:3.4.3_batch
+    image: linkitaly/govway:3.4.4_batch
     volumes:
        - ~/govway_log:/var/log/govway
        - ~/postgresql/jdbc-driver:/tmp/jdbc-driver
@@ -427,16 +427,16 @@ $ docker run --rm \
   -v ~/postgresql/jdbc-driver:/tmp/jdbc-driver \
   -v ~/archivio.zip:/tmp/archivio.zip \
   -v ~/govway_log:/var/log/govway \
-  linkitaly/govway:3.4.3_tools config-loader create /tmp/archivio.zip
+  linkitaly/govway:3.4.4_tools config-loader create /tmp/archivio.zip
 ```
 
-Il comando per `template-scan` è analogo, senza il volume dell'archivio: `... linkitaly/govway:3.4.3_tools template-scan '.*'`
+Il comando per `template-scan` è analogo, senza il volume dell'archivio: `... linkitaly/govway:3.4.4_tools template-scan '.*'`
 
 ```console
 $ docker run --rm \
   -v ~/byok.properties:/etc/govway/byok.properties \
   -v ~/govway_log:/var/log/govway \
-  linkitaly/govway:3.4.3_tools vault-cli encrypt -system_in=miosegreto -system_out
+  linkitaly/govway:3.4.4_tools vault-cli encrypt -system_in=miosegreto -system_out
 ```
 
 > **_IMPORTANTE:_** montare sempre `/var/log/govway`: i tool riportano nei file di log l'esito dettagliato dell'operazione, che sullo standard output non compare, ed il solo exit code non è sufficiente a rilevare un caricamento non andato a buon fine. L'immagine non è eseguita come root: `/var/log/govway`, se montata, deve risultare scrivibile dall'utente '100' o dal gruppo '0'; `/etc/govway` è invece solo letta e può essere montata in sola lettura.

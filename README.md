@@ -27,7 +27,7 @@ docker run \
   -p 8080:8080 \
   -p 8081:8081 \
   -p 8082:8082 \
-linkitaly/govway:3.4.3
+linkitaly/govway:3.4.4
 ```
 
 ### Avvio in modalità orchestrate (database esterno)
@@ -45,7 +45,7 @@ docker run \
   -p 8080:8080 \
   -p 8081:8081 \
   -p 8082:8082 \
-linkitaly/govway:3.4.3
+linkitaly/govway:3.4.4
 ```
 
 ### Scenari di test con docker-compose
@@ -132,7 +132,7 @@ All'avvio del container, sia in modalità standalone che con immagini orchestrat
 Se si vuole esaminare gli script o utilizzarli manualmente, è possibile recuperarli dall'immagine in una delle directory standard **/opt/hsql**, **/opt/postgresql**, **/opt/mysql**, **/opt/mariadb**, **/opt/oracle** o **/opt/sqlserver**. Ad esempio per estrarre gli script SQL per PostgreSQL è possibile utilizzare il comando:
 
 ```shell
-CONTAINER_ID=$(docker run -d -e GOVWAY_DEFAULT_ENTITY_NAME=Ente -e GOVWAY_DB_TYPE=postgresql linkitaly/govway:3.4.3 initsql);
+CONTAINER_ID=$(docker run -d -e GOVWAY_DEFAULT_ENTITY_NAME=Ente -e GOVWAY_DB_TYPE=postgresql linkitaly/govway:3.4.4 initsql);
 docker wait ${CONTAINER_ID};
 docker cp ${CONTAINER_ID}:/opt/postgresql .;
 docker rm ${CONTAINER_ID}
@@ -158,7 +158,7 @@ Dove `<lista_categorie>` è una lista separata da virgole delle categorie che co
 
 Tracciamento e Statistiche condividono il database con Runtime:
 ```shell
-CONTAINER_ID=$(docker run -d -e GOVWAY_DEFAULT_ENTITY_NAME=Ente -e GOVWAY_DB_TYPE=postgresql -e GOVWAY_DB_MAPPING="T,S" linkitaly/govway:3.4.3 initsql);
+CONTAINER_ID=$(docker run -d -e GOVWAY_DEFAULT_ENTITY_NAME=Ente -e GOVWAY_DB_TYPE=postgresql -e GOVWAY_DB_MAPPING="T,S" linkitaly/govway:3.4.4 initsql);
 docker wait ${CONTAINER_ID};
 docker cp ${CONTAINER_ID}:/opt/postgresql .;
 docker rm ${CONTAINER_ID}
@@ -284,7 +284,7 @@ docker run \
 -e GOVWAY_DB_TYPE=postgresql \
 -e <ALTRE_VARIABILI_DI_CONFIGURAZIONE> \
 .... \
-linkitaly/govway:3.4.3_batch giornaliere
+linkitaly/govway:3.4.4_batch giornaliere
 ```
 
 ### Modalita Cron ###
@@ -683,7 +683,7 @@ Montare il file nel container tramite docker-compose:
 ```yaml
 services:
   govway:
-    image: linkitaly/govway:3.4.3
+    image: linkitaly/govway:3.4.4
     environment:
       - GOVWAY_DB_TYPE=postgresql
     volumes:
@@ -692,7 +692,7 @@ services:
 
 O tramite docker run:
 ```bash
-docker run -e GOVWAY_DB_TYPE=postgresql -v ./custom.properties:/etc/govway_as_jvm.properties:ro linkitaly/govway:3.4.3
+docker run -e GOVWAY_DB_TYPE=postgresql -v ./custom.properties:/etc/govway_as_jvm.properties:ro linkitaly/govway:3.4.4
 ```
 
 Le proprietà definite nel file diventano accessibili come system properties all'interno dell'applicazione GovWay.
@@ -829,7 +829,7 @@ Utilizzando lo switch "-a tools" dello script di build si ottiene l'immagine `li
 Come le immagini batch, non viene istanziato alcun application server: il container esegue un singolo tool e termina, adatto sia ad un `docker run` singolo che ad un Pod/Job Kubernetes ad esecuzione unica. Per lo stesso motivo il tag non riporta l'indicazione dell'application server, ed il parametro "-g" incide solamente sulla versione della JRE utilizzata.
 
 ```bash
-./build_image.sh -a tools -v 3.4.3
+./build_image.sh -a tools -v 3.4.4
 ```
 
 L'immagine espone un unico entrypoint che fa da dispatcher sul tool e sull'azione richiesti:
@@ -843,7 +843,7 @@ docker run --rm \
   -v ./postgresql-42.7.13.jar:/tmp/postgresql-42.7.13.jar \
   -v ./archivio.zip:/tmp/archivio.zip \
   -v ./govway_log:/var/log/govway \
-  linkitaly/govway:3.4.3_tools config-loader create /tmp/archivio.zip
+  linkitaly/govway:3.4.4_tools config-loader create /tmp/archivio.zip
 ```
 
 ```bash
@@ -854,14 +854,14 @@ docker run --rm \
   -e GOVWAY_DS_JDBC_LIBS=/tmp \
   -v ./postgresql-42.7.13.jar:/tmp/postgresql-42.7.13.jar \
   -v ./govway_log:/var/log/govway \
-  linkitaly/govway:3.4.3_tools template-scan '.*'
+  linkitaly/govway:3.4.4_tools template-scan '.*'
 ```
 
 ```bash
 docker run --rm \
   -v ./byok.properties:/etc/govway/byok.properties \
   -v ./govway_log:/var/log/govway \
-  linkitaly/govway:3.4.3_tools vault-cli encrypt -system_in=miosegreto -system_out
+  linkitaly/govway:3.4.4_tools vault-cli encrypt -system_in=miosegreto -system_out
 ```
 
 > **_IMPORTANTE:_** tutte le azioni di `vault-cli` (`encrypt`, `decrypt` e `update`) richiedono che siano definiti i security engine BYOK. Il file `byok.properties` **non è incluso nell'immagine** e va fornito montandolo su `/etc/govway/byok.properties`, path a cui la configurazione del tool punta già di default. In sua assenza il comando termina con l'errore `Security policy default undefined (BYOK Disabled?)`. L'esempio sopra vale per `encrypt` e `decrypt`, che non accedono al database; l'azione `update` opera invece sulle informazioni confidenziali già presenti nella base dati e richiede quindi anche le variabili di connessione descritte nella sezione "Personalizzazioni Tools". Per la sintassi dei comandi e la configurazione dei security engine si rimanda alla [documentazione del Vault CLI](https://govway.org/documentazione/installazione/finalizzazione/byok/vaultCli/index.html).
