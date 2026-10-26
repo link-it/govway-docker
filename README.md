@@ -221,7 +221,9 @@ chmod -R g+rwX ~/govway_conf ~/govway_log
 
 ## Aggiornamento di Versione
 
-Oltre all'eventuale aggiornamento della base dati, un upgrade può richiedere di adeguare i diritti delle directory montate come volumi esterni, nei casi in cui sia cambiato l'utente di esecuzione dell'immagine.
+Se la base dati è esterna al container, un upgrade richiede di aggiornarla applicando gli script SQL ottenuti dall'immagine tools con il comando `upgrade-sql` (vedi [Generazione degli script SQL di aggiornamento](#generazione-degli-script-sql-di-aggiornamento)). Prima di applicarli si consiglia di effettuare un backup della base dati, in modo da poter ripristinare la situazione precedente in caso di problemi.
+
+Un upgrade può inoltre richiedere di adeguare i diritti delle directory montate come volumi esterni, nei casi in cui sia cambiato l'utente di esecuzione dell'immagine.
 
 ### Upgrade dell'immagine batch da una versione precedente alla v3.4.4 / v3.3.21
 

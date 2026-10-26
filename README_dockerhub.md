@@ -321,25 +321,25 @@ Ad ogni cambio dell'utente di esecuzione vanno aggiornati i diritti delle direct
 
 ### Ambiente orchestrato
 
-Se è stato utilizzato un docker-compose su ambiente orchestrato (postgresql o oracle) o un'immagine standalone con database montato su un volume esterno, per effettuare l'upgrade è necessario seguire i seguenti step:
+Se è stato utilizzato un database esterno, o un'immagine standalone con database montato su un volume esterno, per effettuare l'upgrade è necessario seguire i seguenti step:
 
 - fermare ed eliminare il container contenente la precedente versione;
 
-- aggiornare la base dati come indicato in [README.update](https://github.com/link-it/govway/blob/master/resources/sql_upgrade/README.update);
+- generare con l'immagine `_tools` gli script SQL di aggiornamento dalla versione precedente ed applicarli sulla base dati:
 
-  - nel caso di un aggiornamento da una versione precedente alla 3.3.15, è necessario applicare i seguenti script SQL aggiuntivi sulla base dati, a causa della modifica dell'application server di base da WildFly a Tomcat:
-  
-    ```
-    update registri set location='java:/comp/env/org.govway.datasource.console';
-    update audit_appender_prop set value='java:/comp/env/org.govway.datasource.console' where name='datasource';
-    ```
-    
+  ```console
+  $ mkdir -p sql_upgrade
+  $ docker run --rm --user $(id -u):$(id -g) -e GOVWAY_DB_TYPE=postgresql \
+    -v ./sql_upgrade:/var/govway/sql linkitaly/govway:3.4.4_tools upgrade-sql 3.4.3
+  ```
+
 - riferire la nuova versione all'interno del docker-compose;
 
-- riavviare il docker-compose. 
+- riavviare il docker-compose.
 
-> **_NOTA:_** una volta applicate le patch di upgrade descritte in [README.update](https://github.com/link-it/govway/blob/master/resources/sql_upgrade/README.update) la base dati non risulta più compatibile con la precedente versione del software. Si consiglia di effettuare un backup prima di procedere con l'upgrade in modo da poter effettuare un eventuale downgrade di versione.
+> **_NOTA:_** se più categorie di dati condividono il database va indicato lo stesso `GOVWAY_DB_MAPPING` usato in installazione (vedi [Generazione degli script SQL di aggiornamento](https://github.com/link-it/govway-docker#generazione-degli-script-sql-di-aggiornamento)).
 
+> **_NOTA:_** si consiglia di effettuare un backup della base dati prima di applicare gli script di aggiornamento, in modo da poter ripristinare la situazione precedente in caso di problemi.
 
 ### Standalone
 
