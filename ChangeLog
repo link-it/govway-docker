@@ -1,3 +1,11 @@
+- *3.4.5*
+
+   - Aggiornato application server di base (Tomcat) alla versione 11.0.30.
+
+- *3.3.22*
+
+   - Aggiornato application server di base (Tomcat) alla versione 9.0.125.
+
 - *3.4.4* / *3.3.21*
 
    - Aggiunto supporto HTTPS/TLS sui connettori di erogazione, fruizione e gestione (porte 8443/8444/8445), su tutti e quattro gli application server, con quattro modalità di provisioning del certificato (self-signed, PEM montato, keystore montato, mTLS/client-auth).
